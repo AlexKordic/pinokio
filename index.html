@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pinokio — A trackpad browser for iPhone</title>
+<meta name="description" content="Drag a finger to move a real cursor over any web page. Tap Start, drag, tap End, tap Copy. Selection on iPhone, the way it should have been.">
+<meta name="theme-color" content="#FDEBD2">
+<meta property="og:title" content="Pinokio — A trackpad browser for iPhone">
+<meta property="og:description" content="A real cursor on the touchscreen. Selection that works.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pinokio.gepeto.tech/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..900,30..100,0..1&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --wood-highlight: #E6C29D;
+    --wood-shadow: #96481D;
+    --wood-deep: #652518;
+    --wood-ink: #2C2122;
+    --wood-divider: #D9B894;
+    --cream-100: #FFF7E6;
+    --cream-200: #FDEBD2;
+    --cream-300: #FFDEBB;
+    --cream-500: #E0BE9D;
+    --accent-teal: #065855;
+    --shadow-warm: 0 8px 24px rgba(101, 37, 24, 0.12);
+    --spring: cubic-bezier(0.2, 0.9, 0.3, 1.2);
+    --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 0.40 0 0 0 0 0.18 0 0 0 0 0.07 0 0 0 0.06 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    color: var(--wood-ink);
+    font: 17px/1.55 "Manrope", -apple-system, system-ui, "Segoe UI", sans-serif;
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--cream-200);
+    background-image:
+      var(--grain),
+      radial-gradient(ellipse at 18% -10%, rgba(255,247,230,0.95), transparent 55%),
+      linear-gradient(180deg, var(--cream-100) 0%, var(--cream-500) 100%);
+    background-attachment: fixed;
+    background-blend-mode: multiply, normal, normal;
+  }
+  ::selection { background: var(--wood-highlight); color: var(--wood-deep); }
+
+  .wrap { max-width: 880px; margin: 0 auto; padding: 64px 22px 96px; }
+
+  /* Off-grid hero — wordmark rotated, headline breaks the column. */
+  header { margin-bottom: 64px; }
+  header .pill {
+    display: inline-block;
+    background: var(--cream-300);
+    color: var(--wood-deep);
+    border: 1px solid var(--wood-divider);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  header h1 {
+    font-family: "Fraunces", Georgia, serif;
+    font-variation-settings: "SOFT" 80, "WONK" 1, "opsz" 144;
+    font-size: clamp(48px, 8vw, 80px);
+    line-height: 1.02;
+    margin: 18px 0 14px -6px;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+    color: var(--wood-deep);
+    max-width: 14ch;
+  }
+  header h1 em {
+    font-style: italic;
+    font-variation-settings: "SOFT" 80, "WONK" 1, "opsz" 144;
+    color: var(--accent-teal);
+  }
+  header p.lede {
+    font-size: 19px;
+    color: var(--wood-ink);
+    max-width: 540px;
+    margin: 0 0 28px;
+  }
+  .cta {
+    display: inline-block;
+    background: var(--accent-teal);
+    color: var(--cream-100);
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-weight: 500;
+    text-decoration: none;
+    font-size: 17px;
+    box-shadow: var(--shadow-warm);
+    transition: transform 0.35s var(--spring);
+  }
+  .cta:hover { transform: translateY(-4px); }
+  .cta:active { transform: translateY(2px); }
+  .cta.secondary {
+    background: var(--cream-100);
+    border: 1px solid var(--wood-divider);
+    color: var(--wood-ink);
+    margin-left: 8px;
+  }
+
+  section { margin: 64px 0; }
+  section h2 {
+    font-family: "Fraunces", Georgia, serif;
+    font-variation-settings: "SOFT" 50, "WONK" 0, "opsz" 144;
+    font-size: 32px;
+    letter-spacing: -0.015em;
+    margin: 0 0 22px;
+    color: var(--wood-deep);
+    font-weight: 600;
+  }
+  section > p { color: var(--wood-ink); max-width: 60ch; }
+
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .feature {
+    background: var(--cream-100);
+    background-image: var(--grain);
+    background-blend-mode: multiply;
+    border: 1px solid var(--wood-divider);
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: var(--shadow-warm);
+    transition: transform 0.35s var(--spring);
+  }
+  .feature:hover { transform: translateY(-3px); }
+  .feature h3 {
+    font-family: "Fraunces", Georgia, serif;
+    font-variation-settings: "opsz" 36;
+    margin: 0 0 6px;
+    font-size: 18px;
+    color: var(--wood-deep);
+    font-weight: 600;
+    letter-spacing: -0.005em;
+  }
+  .feature p { margin: 0; color: var(--wood-ink); font-size: 15px; }
+
+  .quote {
+    background: var(--cream-100);
+    background-image: var(--grain);
+    background-blend-mode: multiply;
+    border: 1px solid var(--wood-divider);
+    border-left: 3px solid var(--accent-teal);
+    border-radius: 12px;
+    padding: 24px 28px;
+    max-width: 640px;
+    margin: 0 auto;
+    box-shadow: var(--shadow-warm);
+  }
+  .quote p {
+    margin: 0;
+    font-family: "Fraunces", Georgia, serif;
+    font-variation-settings: "opsz" 24;
+    font-style: italic;
+    font-size: 20px;
+    line-height: 1.4;
+    color: var(--wood-ink);
+  }
+
+  .privacy {
+    background: var(--cream-100);
+    background-image: var(--grain);
+    background-blend-mode: multiply;
+    border: 1px solid var(--wood-divider);
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: var(--shadow-warm);
+  }
+  .privacy h2 { margin-top: 0; }
+  .privacy ul { padding-left: 20px; color: var(--wood-ink); }
+  .privacy li { margin: 6px 0; }
+  .privacy code {
+    background: var(--cream-300);
+    border: 1px solid var(--wood-divider);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.9em;
+  }
+
+  a { color: var(--accent-teal); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--wood-deep); }
+
+  hr { border: 0; border-top: 1px solid var(--wood-divider); margin: 56px 0; }
+
+  footer {
+    color: var(--wood-shadow);
+    font-size: 13px;
+    text-align: center;
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid var(--wood-divider);
+  }
+  footer a { color: var(--accent-teal); text-decoration: none; }
+
+  /* String-pulled reveal on scroll-in (simple staggered load). */
+  header, section { animation: rise 0.7s forwards var(--spring); opacity: 0; transform: translateY(8px); }
+  header { animation-delay: 0.05s; }
+  section:nth-of-type(1) { animation-delay: 0.15s; }
+  section:nth-of-type(2) { animation-delay: 0.22s; }
+  section:nth-of-type(3) { animation-delay: 0.30s; }
+  section:nth-of-type(4) { animation-delay: 0.38s; }
+  @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="pill">Now in beta</span>
+  <h1>Selecting text on iPhone, <em>finally</em>.</h1>
+  <p class="lede">Pinokio is an iPhone web browser with a floating trackpad. One finger moves a real cursor over the page. Tap Start, drag, tap End, tap Copy.</p>
+  <p>
+    <a class="cta" href="#">Get on the App Store</a>
+    <a class="cta secondary" href="https://pinokio.gepeto.tech/support.html">Support</a>
+  </p>
+</header>
+
+<section>
+  <h2>Why?</h2>
+  <p>Mobile Safari's selection workflow is a magnifying loop, two grab handles, and a lot of luck. Pinokio gives you a Mac-style cursor on the touchscreen — the workflow you already know from a desktop trackpad.</p>
+</section>
+
+<section>
+  <h2>Built for the workflows iPhone gets wrong</h2>
+  <div class="features">
+    <div class="feature">
+      <h3>Real cursor</h3>
+      <p>Non-linear acceleration tuned to feel like a Mac trackpad. Slow drag is pixel-precise. Fast drag covers ground.</p>
+    </div>
+    <div class="feature">
+      <h3>Five selection algorithms</h3>
+      <p>DOM caret, range extend, word selection, element selection, synthetic drag. Different sites respond differently — pick what works.</p>
+    </div>
+    <div class="feature">
+      <h3>Pointer-targeted scroll</h3>
+      <p>The right-edge strip scrolls the element under the cursor, not under your finger. Scroll a sidebar without leaving the page.</p>
+    </div>
+    <div class="feature">
+      <h3>Two-finger trackpad scroll</h3>
+      <p>Drag two fingers anywhere on the trackpad surface. With inertia. With invertible direction.</p>
+    </div>
+    <div class="feature">
+      <h3>Notch-aware layout</h3>
+      <p>The page extends edge-to-edge under the Dynamic Island. The URL bar slides up with the page.</p>
+    </div>
+    <div class="feature">
+      <h3>Landscape and iPad</h3>
+      <p>The trackpad reshapes per orientation. iPad gets a freely positionable square trackpad you can resize.</p>
+    </div>
+    <div class="feature">
+      <h3>Tabs and bookmarks</h3>
+      <p>Stored on your device. No sync, no account.</p>
+    </div>
+    <div class="feature">
+      <h3>Find on page</h3>
+      <p>Native WebKit search. Highlights inline.</p>
+    </div>
+    <div class="feature">
+      <h3>Clipboard works</h3>
+      <p>Copy goes to the system clipboard. Paste pulls from it. No clipboard prompts.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>For people who actually use the web on their phone</h2>
+  <div class="quote">
+    <p>If you've ever shouted at your phone trying to copy half a sentence out of a news article — this app is for you.</p>
+  </div>
+</section>
+
+<section>
+  <div class="privacy">
+    <h2>Private by default</h2>
+    <ul>
+      <li>No servers. No accounts. No analytics.</li>
+      <li>No tracking SDKs of any kind.</li>
+      <li>Browsing data stays on your device. Uninstalling the app deletes everything.</li>
+      <li>The app's <a href="https://developer.apple.com/documentation/bundleresources/privacy-manifest-files">privacy manifest</a> declares only one required-reason API: <code>UserDefaults</code>, used to remember your trackpad layout.</li>
+    </ul>
+    <p style="margin-top: 14px;"><a href="https://pinokio.gepeto.tech/privacy.html">Read the full privacy policy</a></p>
+  </div>
+</section>
+
+<footer>
+  Pinokio is built by Aleksandar Kordić · <a href="https://pinokio.gepeto.tech/support.html">Support</a> · <a href="https://pinokio.gepeto.tech/privacy.html">Privacy</a> · <a href="https://github.com/AlexKordic/pinokio-support/issues">Issues</a>
+</footer>
+</div>
+</body>
+</html>

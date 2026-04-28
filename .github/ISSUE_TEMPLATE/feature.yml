@@ -1,0 +1,21 @@
+name: Feature request
+description: Something Pinokio should do but doesn't yet.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's the problem?
+      description: Describe the user-facing pain. "I want X" is fine; "I can't do Y because Z" is better.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea (optional)
+      description: How could Pinokio solve it? It's OK to skip this if you just want to flag the problem.
+  - type: textarea
+    id: alts
+    attributes:
+      label: What you tried instead
+      description: Workarounds, other browsers, etc. Helps gauge priority.

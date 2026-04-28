@@ -1,0 +1,59 @@
+name: Bug report
+description: Something in Pinokio doesn't work right.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. The more specific you are, the faster a fix lands.
+  - type: input
+    id: iphone
+    attributes:
+      label: iPhone model
+      description: Settings → General → About → Model Name.
+      placeholder: e.g. iPhone 15 Pro
+    validations:
+      required: true
+  - type: input
+    id: ios
+    attributes:
+      label: iOS version
+      description: Settings → General → About → iOS Version.
+      placeholder: e.g. 18.2
+    validations:
+      required: true
+  - type: input
+    id: pinokio
+    attributes:
+      label: Pinokio version
+      description: Settings → About → Version.
+      placeholder: e.g. 1.0 (1)
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Page URL (if site-specific)
+      description: The URL where the bug happens. Leave blank if not site-specific.
+      placeholder: https://…
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: One paragraph. What did you do, what did you see, what did you expect.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open …
+        2. Tap …
+        3. …
+  - type: textarea
+    id: media
+    attributes:
+      label: Screen recording or screenshot
+      description: |
+        Drag-drop here. Recordings are best — Control Centre → record button.
